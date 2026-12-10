@@ -89,8 +89,10 @@ body.intro-lock{ overflow:hidden; height:100vh; }
   .hero-name{
     grid-column:1; grid-row:1;
     margin:0 0 20px !important;
-    font-size:clamp(40px,15vw,90px);
+    font-size:clamp(32px,12vw,90px);
   }
+  /* keep grid children from growing wider than the screen */
+  .hero-grid > *{ min-width:0; }
   .hero-body{
     grid-column:1; grid-row:2;
     margin-top:0;
@@ -107,7 +109,9 @@ body.intro-lock{ overflow:hidden; height:100vh; }
 
 /* ---------- SHARED SECTION LAYOUT ---------- */
 @media (max-width: 880px){
-  .sidebar-grid{ grid-template-columns:1fr !important; }
+  .sidebar-grid{ grid-template-columns:minmax(0,1fr) !important; }
+  .sidebar-grid > *, .stat-3col > *, .skills-grid > *, .timeline-row > *, .stack-grid > *{ min-width:0; }
+  .sidebar-grid p, .timeline-row p, .stack-grid p{ overflow-wrap:anywhere; }
   .sidebar-grid > div:first-child{ border-right:none !important; border-bottom:1px solid rgba(13,13,12,.2); padding-bottom:24px !important; }
   .sidebar-sticky{ position:static !important; top:auto !important; }
   .stat-3col{ grid-template-columns:1fr !important; }
